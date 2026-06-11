@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniMind | Meeting Intelligence & Organizational Memory</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Background Ambient Glow Blobs -->
+    <div class="ambient-glows">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- New Mockup Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <div class="logo-group">
+                    <div class="logo-icon-tm">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">TM</span>
+                </div>
+            </div>
+            
+            <div class="header-center" id="dashboard-view-selectors">
+                <button class="view-tab active" data-view="company">
+                    <span class="dot-indicator"></span>
+                    Company
+                </button>
+                <button class="view-tab" data-view="personal">
+                    Personal
+                </button>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-btn" id="btn-header-search" title="Search"><i data-lucide="search"></i></button>
+                <button class="header-btn notifications-btn" id="btn-header-notifications" title="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <button class="btn btn-primary btn-upload-header" id="btn-global-upload">
+                    <i data-lucide="upload-cloud"></i>
+                    <span>Upload</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Scrollable Viewport -->
+            <div class="content-viewport">
+                
+                <!-- PAGE: DASHBOARD -->
+                <section id="page-dashboard" class="page-section active">
+                    <!-- COMPANY VIEW: Interactive Teams Mockup -->
+                    <div id="dashboard-company-view" class="dashboard-sub-view">
+                        <div class="teams-dashboard-grid">
+                            
+                            <!-- Floating Avatars for Sales -->
+                            <div class="floating-avatars sales-avatars">
+                                <div class="avatar-bubble" style="--color: #3b82f6;"><span class="avatar-initial">JD</span></div>
+                                <div class="avatar-bubble" style="--color: #10b981;"><span class="avatar-initial">MK</span></div>
+                                <div class="avatar-bubble" style="--color: #f59e0b;"><span class="avatar-initial">SL</span></div>
+                            </div>
+                            
+                            <!-- Sales Team Card -->
+                            <div class="team-card small-card sales-card" data-team="sales">
+                                <div class="card-title-row">
+                                    <h4>Sales Team</h4>
+                                    <button class="btn-card-add"><i data-lucide="plus"></i></button>
+                                </div>
+                                <div class="card-stats-row">
+                                    <span><i data-lucide="users"></i> 6</span>
+                                    <span><i data-lucide="check-square"></i> 8</span>
+                                    <span><i data-lucide="git-pull-request"></i> 6</span>
+                                    <span><i data-lucide="alert-circle"></i> 33</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating Avatars for Analytics -->
+                            <div class="floating-avatars analytics-avatars">
+                                <div class="avatar-bubble" style="--color: #ec4899;"><span class="avatar-initial">PL</span></div>
+                                <div class="avatar-bubble" style="--color: #8b5cf6;"><span class="avatar-initial">TR</span></div>
+                                <div class="avatar-bubble" style="--color: #06b6d4;"><span class="avatar-initial">XG</span></div>
+                            </div>
+
+                            <!-- Analytics Team Card -->
+                            <div class="team-card small-card analytics-card" data-team="analytics">
+                                <div class="card-title-row">
+                                    <h4>Analytics Team</h4>
+                                    <button class="btn-card-add"><i data-lucide="plus"></i></button>
+                                </div>
+                                <div class="card-stats-row">
+                                    <span><i data-lucide="users"></i> 7</span>
+                                    <span><i data-lucide="check-square"></i> 4</span>
+                                    <span><i data-lucide="git-pull-request"></i> 4</span>
+                                    <span><i data-lucide="alert-circle"></i> 12</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating Members labels & avatars for Expanded/Active Team (Marketing by default) -->
+                            <div class="expanded-team-members" id="expanded-team-members-container">
+                                <div class="member-badge mia">
+                                    <div class="member-info-bubble">
+                                        <strong>Mia Collins</strong>
+                                        <span>Copywriter</span>
+                                    </div>
+                                    <div class="avatar-bubble large" style="--color: #8b5cf6;"><span class="avatar-initial">MC</span></div>
+                                </div>
+                                <div class="member-badge sophia">
+                                    <div class="member-info-bubble">
+                                        <strong>Sophia Reed</strong>
+                                        <span>Creative Designer</span>
+                                    </div>
+                                    <div class="avatar-bubble large" style="--color: #ec4899;"><span class="avatar-initial">SR</span></div>
+                                </div>
+                                <div class="member-badge ryan">
+                                    <div class="member-info-bubble">
+                                        <strong>Ryan Walker</strong>
+                                        <span>Head of Marketing</span>
+                                    </div>
+                                    <div class="avatar-bubble large" style="--color: #f59e0b;"><span class="avatar-initial">RW</span></div>
+                                </div>
+                                <div class="member-badge chloe">
+                                    <div class="member-info-bubble">
+                                        <strong>Chloe Adams</strong>
+                                        <span>Social Media Manager</span>
+                                    </div>
+                                    <div class="avatar-bubble large" style="--color: #10b981;"><span class="avatar-initial">CA</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Center Expanded Team Card -->
+                            <div class="team-card expanded-card" id="center-team-card">
+                                <div class="expanded-card-header">
+                                    <div class="expanded-card-title">
+                                        <h3 id="active-team-name">Marketing Team</h3>
+                                        <span class="sub-perf">Performance Overview</span>
+                                    </div>
+                                    <div class="expanded-card-counts" id="active-team-counts">
+                                        <span><i data-lucide="users"></i> <strong id="active-count-members">4</strong></span>
+                                        <span><i data-lucide="check-square"></i> <strong id="active-count-tasks">6</strong></span>
+                                        <span><i data-lucide="git-pull-request"></i> <strong id="active-count-decisions">6</strong></span>
+                                        <span><i data-lucide="alert-circle"></i> <strong id="active-count-risks">9</strong></span>
+                                    </div>
+                                </div>
+                                <div class="expanded-card-body">
+                                    <div class="perf-score-column">
+                                        <span class="perf-label">Team Performance Score</span>
+                                        <h2 class="perf-value" id="active-team-score-text">79%</h2>
+                                    </div>
+                                    <div class="perf-stats-column">
+                                        <div class="perf-stat-row"><span>Communication</span><strong id="active-stat-comm">8.6</strong></div>
+                                        <div class="perf-stat-row"><span>Ownership</span><strong id="active-stat-owner">5.3</strong></div>
+                                        <div class="perf-stat-row"><span>Efforts</span><strong id="active-stat-effort">9.1</strong></div>
+                                        <div class="perf-stat-row"><span>Quality</span><strong id="active-stat-quality">7.7</strong></div>
+                                    </div>
+                                </div>
+                                <div class="expanded-card-footer">
+                                    <div class="led-equalizer" id="led-bars-container">
+                                        <!-- Render 30 styled led bars -->
+                                        <div class="led-bar" style="height: 40%"></div>
+                                        <div class="led-bar" style="height: 50%"></div>
+                                        <div class="led-bar" style="height: 70%"></div>
+                                        <div class="led-bar" style="height: 60%"></div>
+                                        <div class="led-bar" style="height: 80%"></div>
+                                        <div class="led-bar" style="height: 75%"></div>
+                                        <div class="led-bar" style="height: 90%"></div>
+                                        <div class="led-bar" style="height: 85%"></div>
+                                        <div class="led-bar" style="height: 79%"></div>
+                                        <div class="led-bar" style="height: 70%"></div>
+                                        <div class="led-bar" style="height: 60%"></div>
+                                        <div class="led-bar" style="height: 50%"></div>
+                                        <div class="led-bar" style="height: 65%"></div>
+                                        <div class="led-bar" style="height: 75%"></div>
+                                        <div class="led-bar" style="height: 80%"></div>
+                                        <div class="led-bar" style="height: 70%"></div>
+                                        <div class="led-bar" style="height: 85%"></div>
+                                        <div class="led-bar" style="height: 90%"></div>
+                                        <div class="led-bar" style="height: 80%"></div>
+                                        <div class="led-bar" style="height: 75%"></div>
+                                        <div class="led-bar" style="height: 60%"></div>
+                                        <div class="led-bar" style="height: 45%"></div>
+                                        <div class="led-bar" style="height: 55%"></div>
+                                        <div class="led-bar" style="height: 70%"></div>
+                                        <div class="led-bar" style="height: 80%"></div>
+                                        <div class="led-bar" style="height: 65%"></div>
+                                        <div class="led-bar" style="height: 50%"></div>
+                                        <div class="led-bar" style="height: 40%"></div>
+                                        <div class="led-bar" style="height: 30%"></div>
+                                        <div class="led-bar" style="height: 20%"></div>
+                                    </div>
+                                    <div class="led-labels">
+                                        <span>Time tracking</span>
+                                        <span>Efficiency: <strong id="active-team-efficiency">89%</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Avatars for Operations -->
+                            <div class="floating-avatars operations-avatars">
+                                <div class="avatar-bubble" style="--color: #10b981;"><span class="avatar-initial">AB</span></div>
+                                <div class="avatar-bubble" style="--color: #6366f1;"><span class="avatar-initial">CD</span></div>
+                                <div class="avatar-bubble" style="--color: #f59e0b;"><span class="avatar-initial">EF</span></div>
+                            </div>
+
+                            <!-- Operations Team Card -->
+                            <div class="team-card small-card operations-card" data-team="operations">
+                                <div class="card-title-row">
+                                    <h4>Operations Team</h4>
+                                    <button class="btn-card-add"><i data-lucide="plus"></i></button>
+                                </div>
+                                <div class="card-stats-row">
+                                    <span><i data-lucide="users"></i> 4</span>
+                                    <span><i data-lucide="check-square"></i> 6</span>
+                                    <span><i data-lucide="git-pull-request"></i> 7</span>
+                                    <span><i data-lucide="alert-circle"></i> 23</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating Avatars for Production -->
+                            <div class="floating-avatars production-avatars">
+                                <div class="avatar-bubble" style="--color: #3b82f6;"><span class="avatar-initial">GH</span></div>
+                                <div class="avatar-bubble" style="--color: #ec4899;"><span class="avatar-initial">IJ</span></div>
+                                <div class="avatar-bubble" style="--color: #8b5cf6;"><span class="avatar-initial">KL</span></div>
+                            </div>
+
+                            <!-- Production Team Card -->
+                            <div class="team-card small-card production-card" data-team="production">
+                                <div class="card-title-row">
+                                    <h4>Production Team</h4>
+                                    <button class="btn-card-add"><i data-lucide="plus"></i></button>
+                                </div>
+                                <div class="card-stats-row">
+                                    <span><i data-lucide="users"></i> 5</span>
+                                    <span><i data-lucide="check-square"></i> 4</span>
+                                    <span><i data-lucide="git-pull-request"></i> 0</span>
+                                    <span><i data-lucide="alert-circle"></i> 18</span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Integrations shortcuts -->
+                            <div class="integrations-dock">
+                                <div class="integration-item glass-app" id="app-slack" title="Slack Integration">
+                                    <svg viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="#e01e5a" d="M5.04 15.12a2.52 2.52 0 1 1-2.52-2.52h2.52v2.52zM6.3 15.12a2.52 2.52 0 0 1 5.04 0v5.04a2.52 2.52 0 1 1-5.04 0v-5.04z"/>
+                                        <path fill="#36c5f0" d="M8.88 5.04a2.52 2.52 0 1 1 2.52-2.52v2.52H8.88zM8.88 6.3a2.52 2.52 0 0 1 0 5.04H3.84a2.52 2.52 0 1 1 0-5.04h5.04z"/>
+                                        <path fill="#2eb67d" d="M18.96 8.88a2.52 2.52 0 1 1 2.52 2.52h-2.52V8.88zM17.7 8.88a2.52 2.52 0 0 1-5.04 0V3.84a2.52 2.52 0 1 1 5.04 0v5.04z"/>
+                                        <path fill="#ecb22e" d="M15.12 18.96a2.52 2.52 0 1 1-2.52 2.52v-2.52h2.52zM15.12 17.7a2.52 2.52 0 0 1 0-5.04h5.04a2.52 2.52 0 1 1 0 5.04h-5.04z"/>
+                                    </svg>
+                                </div>
+                                <div class="integration-item glass-app notifications-app" id="app-gmail" title="Gmail Integration">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                    <span class="app-badge">183</span>
+                                </div>
+                                <div class="integration-item glass-app" id="app-google" title="Google Integration">
+                                    <svg viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22c-.87-2.6-2.3-4.53-2.3-4.53z"/>
+                                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- PERSONAL VIEW: Original Dashboard Info -->
+                    <div id="dashboard-personal-view" class="dashboard-sub-view hidden">
+                        <!-- Metrics Summary Strip -->
+                        <div class="metrics-grid">
+                            <div class="metric-card glass">
+                                <div class="metric-icon primary"><i data-lucide="calendar"></i></div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Processed Meetings</span>
+                                    <h2 class="metric-val" id="metric-meetings">0</h2>
+                                </div>
+                            </div>
+                            <div class="metric-card glass">
+                                <div class="metric-icon warning"><i data-lucide="clipboard-list"></i></div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Pending Action Items</span>
+                                    <h2 class="metric-val" id="metric-tasks">0</h2>
+                                </div>
+                            </div>
+                            <div class="metric-card glass">
+                                <div class="metric-icon danger"><i data-lucide="alert-octagon"></i></div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Active Blockers</span>
+                                    <h2 class="metric-val" id="metric-blockers">0</h2>
+                                </div>
+                            </div>
+                            <div class="metric-card glass">
+                                <div class="metric-icon success"><i data-lucide="heart"></i></div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Project Health</span>
+                                    <h2 class="metric-val" id="metric-health">100%</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Double Column Layout -->
+                        <div class="dashboard-layout">
+                            <!-- Left Panel: Critical Alerts & ML Warnings -->
+                            <div class="dashboard-col left-col">
+                                <!-- ML Deadline Miss Predictions -->
+                                <div class="card glass">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <i data-lucide="brain" class="text-primary"></i>
+                                            <h3>ML Deadline Miss Alerts</h3>
+                                        </div>
+                                        <span class="badge badge-danger" id="miss-warnings-count">0 warnings</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="alerts-list" id="deadline-alerts-container">
+                                            <!-- Dynamic deadline miss alerts -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Decision Conflicts Panel -->
+                                <div class="card glass margin-top-lg">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <i data-lucide="git-pull-request" class="text-danger"></i>
+                                            <h3>Decision Conflicts Detected</h3>
+                                        </div>
+                                        <span class="badge badge-warning" id="conflict-alerts-count">0 conflicts</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="conflicts-list" id="conflict-alerts-container">
+                                            <!-- Dynamic conflict alerts -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Panel: Recent Activities & Decisions -->
+                            <div class="dashboard-col right-col">
+                                <!-- Active Roadblocks -->
+                                <div class="card glass">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <i data-lucide="alert-circle" class="text-warning"></i>
+                                            <h3>Active Blocker Escapes</h3>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="blockers-table-container">
+                                            <table class="data-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Blocker Description</th>
+                                                        <th>Age</th>
+                                                        <th>Escalation</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="dashboard-blockers-body">
+                                                    <!-- Dynamic active blockers -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Recent Decisions -->
+                                <div class="card glass margin-top-lg">
+                                    <div class="card-header">
+                                        <div class="header-title">
+                                            <i data-lucide="check-circle" class="text-success"></i>
+                                            <h3>Recently Finalized Decisions</h3>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="decisions-feed" id="dashboard-decisions-feed">
+                                            <!-- Dynamic decisions -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE: MEETINGS LIST & PLAYER -->
+                <section id="page-meetings" class="page-section">
+                    <div class="meetings-view-layout">
+                        <!-- Left Panel: Meeting List -->
+                        <div class="meetings-sidebar">
+                            <div class="search-bar-container">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="meetings-search-input" placeholder="Search meetings...">
+                            </div>
+                            <div class="meetings-list" id="meetings-list-container">
+                                <!-- Dynamic meetings cards -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Meeting Transcript Player & Summary tabs -->
+                        <div class="meeting-details-panel" id="meeting-details-pane">
+                            <div class="empty-state" id="meeting-empty-state">
+                                <i data-lucide="video" class="large-icon"></i>
+                                <h3>Select a Meeting</h3>
+                                <p>Select a meeting from the sidebar list or upload a new recording to inspect transcripts, summaries, and action items.</p>
+                            </div>
+                            <div class="meeting-detail-content hidden" id="meeting-active-pane">
+                                <!-- Details Header -->
+                                <div class="detail-header">
+                                    <div class="detail-meta">
+                                        <span class="badge" id="active-meeting-project">Project</span>
+                                        <span id="active-meeting-date">Date</span>
+                                        <span id="active-meeting-duration">Duration</span>
+                                    </div>
+                                    <h2 id="active-meeting-title">Meeting Title</h2>
+                                    <div class="meeting-stats-strip">
+                                        <span class="stat-indicator">Efficiency Score: <strong id="active-meeting-score">0</strong></span>
+                                        <span class="stat-separator">|</span>
+                                        <span class="stat-indicator">Decisions: <strong id="active-meeting-dec-density">0</strong></span>
+                                        <span class="stat-separator">|</span>
+                                        <span class="stat-indicator">Action Items: <strong id="active-meeting-act-density">0</strong></span>
+                                    </div>
+                                </div>
+
+                                <!-- Tab Navigation -->
+                                <div class="detail-tabs">
+                                    <button class="tab-btn active" data-tab="summary">Summaries</button>
+                                    <button class="tab-btn" data-tab="transcript">Interactive Transcript</button>
+                                    <button class="tab-btn" data-tab="actionables">Extracted Intelligence</button>
+                                </div>
+
+                                <!-- Tab Contents -->
+                                <div class="tab-view-container">
+                                    <!-- TAB 1: Summaries -->
+                                    <div class="tab-content active" id="tab-summary">
+                                        <div class="summary-versions-strip">
+                                            <button class="btn-sub-tab active" data-summary-type="executive">Executive Version</button>
+                                            <button class="btn-sub-tab" data-summary-type="detailed">Detailed Version</button>
+                                            <button class="btn-sub-tab" data-summary-type="short">Short Version</button>
+                                        </div>
+                                        <div class="summary-box glass markdown-body" id="meeting-summary-markdown">
+                                            <!-- Dynamic summary markdown output -->
+                                        </div>
+                                    </div>
+
+                                    <!-- TAB 2: Transcript Player -->
+                                    <div class="tab-content" id="tab-transcript">
+                                        <div class="transcript-player-wrapper">
+                                            <div class="transcript-scroller" id="meeting-transcript-scroller">
+                                                <!-- Dynamic diarized segments -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- TAB 3: Extracted Actionables list -->
+                                    <div class="tab-content" id="tab-actionables">
+                                        <div class="extracted-grid">
+                                            <!-- Sub-section: Action items -->
+                                            <div class="extracted-col">
+                                                <h4><i data-lucide="check-square" class="text-primary"></i> Action Items Extracted</h4>
+                                                <div class="extracted-list" id="meeting-action-items-list"></div>
+                                            </div>
+                                            <!-- Sub-section: Decisions -->
+                                            <div class="extracted-col">
+                                                <h4><i data-lucide="git-pull-request" class="text-success"></i> Decisions Logged</h4>
+                                                <div class="extracted-list" id="meeting-decisions-list"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE: ACTION ITEMS KANBAN -->
+                <section id="page-tasks" class="page-section">
+                    <div class="tasks-page-layout">
+                        <!-- Kanban Grid -->
+                        <div class="kanban-board">
+                            <!-- Col 1: Pending -->
+                            <div class="kanban-column" id="col-pending">
+                                <div class="column-header">
+                                    <h3>Pending Tasks</h3>
+                                    <span class="badge" id="count-pending">0</span>
+                                </div>
+                                <div class="kanban-cards" id="cards-pending"></div>
+                            </div>
+
+                            <!-- Col 2: Completed -->
+                            <div class="kanban-column" id="col-completed">
+                                <div class="column-header">
+                                    <h3>Completed Tasks</h3>
+                                    <span class="badge" id="count-completed">0</span>
+                                </div>
+                                <div class="kanban-cards" id="cards-completed"></div>
+                            </div>
+
+                            <!-- Col 3: Accountability Leaderboard -->
+                            <div class="accountability-column glass">
+                                <div class="column-header">
+                                    <h3>Accountability Engine</h3>
+                                </div>
+                                <div class="leaderboard-list" id="accountability-leaderboard-container">
+                                    <!-- Dynamic leaderboard rows -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE: DECISION LOG & CONFLICTS -->
+                <section id="page-decisions" class="page-section">
+                    <div class="decisions-page-layout">
+                        <!-- Left Panel: All Decisions List -->
+                        <div class="decisions-main-panel card glass">
+                            <div class="card-header">
+                                <div class="header-title">
+                                    <i data-lucide="git-pull-request" class="text-success"></i>
+                                    <h3>Organizational Decisions Log</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="decision-filter-bar">
+                                    <input type="text" id="decisions-search" placeholder="Search decisions by text, maker, or project...">
+                                </div>
+                                <div class="decisions-table-container">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Decision Description</th>
+                                                <th>Decision Maker</th>
+                                                <th>Project</th>
+                                                <th>Importance</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="decisions-log-tbody">
+                                            <!-- Dynamic decisions listing -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Conflict Matrix -->
+                        <div class="conflicts-side-panel card glass">
+                            <div class="card-header">
+                                <div class="header-title">
+                                    <i data-lucide="alert-triangle" class="text-danger"></i>
+                                    <h3>Decision Conflict Center</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="description-text">OmniMind tracks decision overlap across all historical meetings. When contradicting conclusions are reached, conflicts are cataloged here with recommended alignments.</p>
+                                <div class="conflicts-center-list" id="conflict-center-container">
+                                    <!-- Dynamic decision conflicts -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE: ORGANIZATIONAL MEMORY SEARCH (RAG) -->
+                <section id="page-memory" class="page-section">
+                    <div class="memory-search-wrapper">
+                        <div class="memory-search-intro card glass">
+                            <div class="intro-header">
+                                <i data-lucide="brain" class="large-icon text-primary"></i>
+                                <h2>Ask Organizational Memory</h2>
+                                <p>OmniMind embeds and index every meeting statement. Enter a natural language query below to perform semantic vector searches and receive synthesized summaries (RAG) referencing source meetings.</p>
+                            </div>
+                            <div class="search-input-group">
+                                <input type="text" id="memory-query-input" placeholder="e.g. What decisions were made about pricing? Who owns the auth login API?">
+                                <button class="btn btn-primary" id="btn-memory-search">
+                                    <i data-lucide="search"></i>
+                                    <span>Query Memory</span>
+                                </button>
+                            </div>
+                            <div class="query-filters">
+                                <span class="filter-label">Filter Category:</span>
+                                <button class="btn-filter-pill active" data-filter="">All Statements</button>
+                                <button class="btn-filter-pill" data-filter="Decision">Decisions Only</button>
+                                <button class="btn-filter-pill" data-filter="Action Item">Tasks Only</button>
+                                <button class="btn-filter-pill" data-filter="Risk">Risks Only</button>
+                            </div>
+                        </div>
+
+                        <!-- Search results container -->
+                        <div class="search-results-panel hidden" id="memory-results-pane">
+                            <!-- Answer box (RAG synthesis) -->
+                            <div class="answer-box glass card margin-top-lg">
+                                <div class="card-header">
+                                    <div class="header-title">
+                                        <i data-lucide="sparkles" class="text-primary"></i>
+                                        <h3>Synthesized Memory Answer</h3>
+                                    </div>
+                                </div>
+                                <div class="card-body" id="rag-answer-body">
+                                    <!-- Dynamic RAG synthesized answer -->
+                                </div>
+                            </div>
+
+                            <!-- Citations / Source transcripts list -->
+                            <h3 class="margin-top-lg">Retrieved Knowledge Citations</h3>
+                            <div class="citations-grid" id="search-citations-container">
+                                <!-- Dynamic source segment cards -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE: KNOWLEDGE GRAPH -->
+                <section id="page-graph" class="page-section">
+                    <div class="graph-page-layout">
+                        <!-- Graph Controls -->
+                        <div class="graph-legend card glass">
+                            <h4>Graph Node Legend</h4>
+                            <div class="legend-items">
+                                <div class="legend-item"><span class="legend-dot project"></span> Project</div>
+                                <div class="legend-item"><span class="legend-dot meeting"></span> Meeting</div>
+                                <div class="legend-item"><span class="legend-dot employee"></span> Employee</div>
+                                <div class="legend-item"><span class="legend-dot task"></span> Action Item</div>
+                                <div class="legend-item"><span class="legend-dot decision"></span> Decision</div>
+                                <div class="legend-item"><span class="legend-dot risk"></span> Risk/Blocker</div>
+                            </div>
+                            <p class="legend-hint font-xs">Drag nodes to rearrange. Scroll to zoom. Click a node to inspect its contextual relations in the sidebar drawer.</p>
+                        </div>
+
+                        <!-- SVG Graph Canvas -->
+                        <div class="graph-canvas-container glass" id="graph-viewport-container">
+                            <svg id="knowledge-graph-svg" width="100%" height="100%"></svg>
+                        </div>
+
+                        <!-- Graph Sidebar Drawer -->
+                        <div class="graph-drawer glass" id="graph-detail-drawer">
+                            <div class="drawer-header">
+                                <h3 id="drawer-node-label">Select a Node</h3>
+                                <span class="badge" id="drawer-node-type">Type</span>
+                            </div>
+                            <div class="drawer-body" id="drawer-node-body">
+                                <p class="empty-hint">Click on any graph node to inspect its relations, owner, dates, and connected meetings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE: TEAM ANALYTICS -->
+                <section id="page-analytics" class="page-section">
+                    <!-- Metrics strip -->
+                    <div class="analytics-health-strip glass">
+                        <div class="health-meta">
+                            <span>Team Cohesion & Burnout Early warning Index</span>
+                            <h3>Communication Health Score: <strong id="val-communication-health">88/100</strong></h3>
+                        </div>
+                        <div class="health-bar-container">
+                            <div class="health-bar" id="communication-health-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Grid Layout -->
+                    <div class="analytics-charts-grid">
+                        <!-- Chart 1: Burnout Risk -->
+                        <div class="card glass chart-card">
+                            <div class="card-header">
+                                <h3>Team Burnout Warning Indicators</h3>
+                            </div>
+                            <div class="card-body flex-center" id="chart-burnout-container">
+                                <!-- Render custom SVG burnout bars -->
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Talk Balance / Participation share -->
+                        <div class="card glass chart-card">
+                            <div class="card-header">
+                                <h3>Meeting Participation share (%)</h3>
+                            </div>
+                            <div class="card-body flex-center" id="chart-participation-container">
+                                <!-- Render custom SVG participation circle/pie -->
+                            </div>
+                        </div>
+
+                        <!-- Chart 3: Question & Interruption density -->
+                        <div class="card glass chart-card margin-top-lg">
+                            <div class="card-header">
+                                <h3>Engagement Metrics (Interruption vs Question counts)</h3>
+                            </div>
+                            <div class="card-body flex-center" id="chart-engagement-container">
+                                <!-- Render custom SVG engagement comparison -->
+                            </div>
+                        </div>
+
+                        <!-- Chart 4: Meeting Efficiency Rankings -->
+                        <div class="card glass chart-card margin-top-lg">
+                            <div class="card-header">
+                                <h3>Meeting Quality Scores (0-100)</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="rankings-list" id="meeting-rankings-list">
+                                    <!-- Dynamic rankings entries -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+        
+        <!-- Bottom Navigation Dock -->
+        <div class="bottom-dock-container">
+            <div class="dock-left-title" id="dock-active-title">Overview</div>
+            <div class="bottom-dock">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard" title="Dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                </a>
+                <a href="#meetings" class="nav-item" data-page="meetings" title="Meetings">
+                    <i data-lucide="video"></i>
+                </a>
+                <a href="#tasks" class="nav-item" data-page="tasks" title="Action Items">
+                    <i data-lucide="check-square"></i>
+                </a>
+                <a href="#decisions" class="nav-item" data-page="decisions" title="Decision Log">
+                    <i data-lucide="git-pull-request"></i>
+                </a>
+                <a href="#memory" class="nav-item" data-page="memory" title="Org Memory">
+                    <i data-lucide="brain"></i>
+                </a>
+                <a href="#graph" class="nav-item" data-page="graph" title="Knowledge Graph">
+                    <i data-lucide="git-branch"></i>
+                </a>
+                <a href="#analytics" class="nav-item" data-page="analytics" title="Team Analytics">
+                    <i data-lucide="bar-chart-2"></i>
+                </a>
+            </div>
+            <div class="dock-right-profile">
+                <button class="btn-dock-action" id="btn-settings-dock" title="Settings"><i data-lucide="settings"></i></button>
+                <div class="dock-avatar">
+                    <span class="avatar-initial">N</span>
+                </div>
+                <div class="dock-profile-name">Nixtio</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: UPLOAD MEETING FILE -->
+    <div class="modal-backdrop hidden" id="upload-meeting-modal">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <h3>Ingest Meeting Recording or Log</h3>
+                <button class="btn-close" id="btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="upload-meeting-form">
+                    <div class="form-group">
+                        <label for="input-meeting-title">Meeting Title</label>
+                        <input type="text" id="input-meeting-title" placeholder="e.g. Authentication Sync, Pricing Alignment" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-meeting-project">Project Name</label>
+                        <input type="text" id="input-meeting-project" placeholder="e.g. Core Auth, Roadmap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-meeting-date">Meeting Date</label>
+                        <input type="date" id="input-meeting-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Meeting File (MP3, WAV, M4A, MP4 or raw TXT transcripts)</label>
+                        <div class="drop-zone" id="file-drop-zone">
+                            <i data-lucide="upload-cloud" class="large-icon"></i>
+                            <span class="drop-text">Drag & drop files here or click to browse</span>
+                            <span class="selected-filename hidden" id="selected-filename-text"></span>
+                            <input type="file" id="input-meeting-file" accept=".mp3,.wav,.m4a,.mp4,.txt,.csv" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <!-- Simulating Processing indicator -->
+                    <div class="processing-loader hidden" id="upload-loader">
+                        <div class="spinner"></div>
+                        <span class="loader-text">Analyzing meeting audio and performing speaker diarization...</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-submit-upload">Process Meeting</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Bundle -->
+    <script src="js/charts.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
